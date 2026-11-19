@@ -63,6 +63,7 @@ function FindProxyForURL(url, host) {
         host == "w.wiki"                                    ||
         
         // Git
+        isDomain(host, "github.com")                        ||
         isDomain(host, "githubassets.com")                  ||
         isDomain(host, "windows.net")                       ||
         host == "raw.githubusercontent.com"                 ||
