@@ -33,6 +33,9 @@ function FindProxyForURL(url, host) {
         host == "testmysite.thinkwithgoogle.com"            ||
         host == "www.thinkwithgoogle.com"                   ||
         dnsDomainIs(host, ".scf.usercontent.goog")          ||
+        
+        // AI
+        isDomain(host, "deepseek.com")                      ||
 
         // Android
         isDomain(host, "developer.android.com")             ||
