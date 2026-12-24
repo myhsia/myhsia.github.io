@@ -15,28 +15,19 @@ function FindProxyForURL(url, host) {
     var isTargetScholar = (
         // Google
         isDomain(host, "google.com")                        ||
-        isDomain(host, "goo.gl")                            ||
-        isDomain(host, "g.co")                              ||
-        isDomain(host, "googleapis.com")                    ||
         isDomain(host, "googlevideo.com")                   ||
-        isDomain(host, "ggpht.com")                         ||
         isDomain(host, "about.google")                      ||
         isDomain(host, "blog.google")                       ||
         isDomain(host, "doodles.google")                    ||
         isDomain(host, "grow.google")                       ||
         isDomain(host, "learning.google")                   ||
-        isDomain(host, "notebooklm.google")                 ||
         isDomain(host, "safety.google")                     ||
         isDomain(host, "accounts.blogger.com")              ||
         host == "accounts.google.gr"                        ||
         host == "apac.thinkwithgoogle.com"                  ||
         host == "testmysite.thinkwithgoogle.com"            ||
-        host == "www.thinkwithgoogle.com"                   ||
         dnsDomainIs(host, ".scf.usercontent.goog")          ||
         isDomain(host, "google.com.hk")                     ||
-        isDomain(host, "gstatic.com")                       ||
-        isDomain(host, "googleusercontent.com")             ||
-        isDomain(host, "withgoogle.com")                    ||
         //// Google accounts (DoH-verified ccTLDs)
         isDomain(host, "accounts.google.com.ar")            ||
         isDomain(host, "accounts.google.com.au")            ||
@@ -93,10 +84,7 @@ function FindProxyForURL(url, host) {
 
         // Git
         isDomain(host, "github.com")                        ||
-        isDomain(host, "githubassets.com")                  ||
         host == "raw.githubusercontent.com"                 ||
-        host == "github.myshopify.com"                      ||
-        host == "octocaptcha.com"                           ||
 
         // AI
         //// Hugging Face
@@ -122,8 +110,6 @@ function FindProxyForURL(url, host) {
         host == "xdaforums.com"                             ||
 
         // CDN & Others
-        //// CDN
-        host == "cdn.jsdelivr.net"                          ||
         //// Google Ads
         host == "survey.g.doubleclick.net"
     );
