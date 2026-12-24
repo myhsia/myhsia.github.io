@@ -20,6 +20,10 @@ function FindProxyForURL(url, host) {
     var isTargetAUX = (
         // Google
         shExpMatch(host, "accounts.google.com.*")           ||
+        //// AI Mode / Search Labs
+        host == "www.google.com"                            ||
+        isDomain(host, "labs.google.com")                   ||
+        isDomain(host, "labs.google")                       ||
 
         // AI
         isDomain(host, "deepseek.com")                      ||
