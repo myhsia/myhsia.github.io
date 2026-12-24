@@ -10,11 +10,7 @@ function FindProxyForURL(url, host) {
         host = host.substring(0, host.length - 1);
     }
 
-    // Full proxy list for clients without the per-domain DoH resolver (iOS):
-    // both Scholar and AUX use the university proxy.
-    var isTargetProxy = (
-        // ===== Scholar =====
-
+    var isTargetStandard = (
         // Google
         isDomain(host, "google.com")                        ||
         isDomain(host, "googlevideo.com")                   ||
@@ -105,8 +101,6 @@ function FindProxyForURL(url, host) {
         // Tech
         host == "xdaforums.com"                             ||
 
-        // ===== AUX =====
-
         // Google
         shExpMatch(host, "accounts.google.com.*")           ||
 
@@ -158,7 +152,7 @@ function FindProxyForURL(url, host) {
         host == "url.fengxinzi.work"
     );
 
-    if (isTargetProxy) {
+    if (isTargetStandard) {
         return companyProxy;
     }
 

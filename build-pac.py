@@ -118,11 +118,9 @@ def scholar_exceptions(data):
 
 
 def build_full(data):
-    combined = ["// ===== Scholar ====="] + data["scholar"] + ["// ===== AUX ====="] + data["aux"]
-    body = ("    // Full proxy list for clients without the per-domain DoH resolver (iOS):\n"
-            "    // both Scholar and AUX use the university proxy.\n"
-            "    var isTargetProxy = (\n" + render_items(combined) + "\n    );\n\n"
-            "    if (isTargetProxy) {\n        return companyProxy;\n    }\n\n    return \"DIRECT\";\n}\n")
+    combined = data["scholar"] + data["aux"]
+    body = ("    var isTargetStandard = (\n" + render_items(combined) + "\n    );\n\n"
+            "    if (isTargetStandard) {\n        return companyProxy;\n    }\n\n    return \"DIRECT\";\n}\n")
     return HEAD % data["proxy"] + body
 
 
