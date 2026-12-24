@@ -10,9 +10,11 @@ function FindProxyForURL(url, host) {
         host = host.substring(0, host.length - 1);
     }
 
-    // Resolved through doh.scholar.work to the 205.164.0.0/16 pool and
-    // reachable directly; no proxy needed.
-    var isTargetScholar = (
+    // Full proxy list for clients without the per-domain DoH resolver (iOS):
+    // both Scholar and AUX use the university proxy.
+    var isTargetProxy = (
+        // ===== Scholar =====
+
         // Google
         isDomain(host, "google.com")                        ||
         isDomain(host, "googlevideo.com")                   ||
@@ -101,11 +103,10 @@ function FindProxyForURL(url, host) {
         host == "www.lmfdb.org"                             ||
 
         // Tech
-        host == "xdaforums.com"
-    );
+        host == "xdaforums.com"                             ||
 
-    // Everything else that still needs the university proxy.
-    var isTargetAUX = (
+        // ===== AUX =====
+
         // Google
         shExpMatch(host, "accounts.google.com.*")           ||
 
@@ -157,11 +158,7 @@ function FindProxyForURL(url, host) {
         host == "url.fengxinzi.work"
     );
 
-    if (isTargetScholar) {
-        return "DIRECT";
-    }
-
-    if (isTargetAUX) {
+    if (isTargetProxy) {
         return companyProxy;
     }
 

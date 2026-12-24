@@ -118,13 +118,11 @@ def scholar_exceptions(data):
 
 
 def build_full(data):
-    body = ("    // Resolved through doh.scholar.work to the 205.164.0.0/16 pool and\n"
-            "    // reachable directly; no proxy needed.\n"
-            "    var isTargetScholar = (\n" + render_items(data["scholar"]) + "\n    );\n\n"
-            "    // Everything else that still needs the university proxy.\n"
-            "    var isTargetAUX = (\n" + render_items(data["aux"]) + "\n    );\n\n"
-            "    if (isTargetScholar) {\n        return \"DIRECT\";\n    }\n\n"
-            "    if (isTargetAUX) {\n        return companyProxy;\n    }\n\n    return \"DIRECT\";\n}\n")
+    combined = ["// ===== Scholar ====="] + data["scholar"] + ["// ===== AUX ====="] + data["aux"]
+    body = ("    // Full proxy list for clients without the per-domain DoH resolver (iOS):\n"
+            "    // both Scholar and AUX use the university proxy.\n"
+            "    var isTargetProxy = (\n" + render_items(combined) + "\n    );\n\n"
+            "    if (isTargetProxy) {\n        return companyProxy;\n    }\n\n    return \"DIRECT\";\n}\n")
     return HEAD % data["proxy"] + body
 
 
