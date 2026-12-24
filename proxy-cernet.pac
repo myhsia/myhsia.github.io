@@ -14,34 +14,7 @@ function FindProxyForURL(url, host) {
     // so only the AUX group needs the university proxy.
     // Scholar entries that would otherwise match an AUX wildcard.
     var isTargetScholarException = (
-        isDomain(host, "google.com.hk")                     ||
-        isDomain(host, "accounts.google.com.ar")            ||
-        isDomain(host, "accounts.google.com.au")            ||
-        isDomain(host, "accounts.google.com.bd")            ||
-        isDomain(host, "accounts.google.com.bh")            ||
-        isDomain(host, "accounts.google.com.bo")            ||
-        isDomain(host, "accounts.google.com.br")            ||
-        isDomain(host, "accounts.google.com.co")            ||
-        isDomain(host, "accounts.google.com.cu")            ||
-        isDomain(host, "accounts.google.com.ec")            ||
-        isDomain(host, "accounts.google.com.eg")            ||
-        isDomain(host, "accounts.google.com.et")            ||
-        isDomain(host, "accounts.google.com.gh")            ||
-        isDomain(host, "accounts.google.com.jm")            ||
-        isDomain(host, "accounts.google.com.ly")            ||
-        isDomain(host, "accounts.google.com.mx")            ||
-        isDomain(host, "accounts.google.com.ng")            ||
-        isDomain(host, "accounts.google.com.np")            ||
-        isDomain(host, "accounts.google.com.om")            ||
-        isDomain(host, "accounts.google.com.pa")            ||
-        isDomain(host, "accounts.google.com.pe")            ||
-        isDomain(host, "accounts.google.com.ph")            ||
-        isDomain(host, "accounts.google.com.pk")            ||
-        isDomain(host, "accounts.google.com.py")            ||
-        isDomain(host, "accounts.google.com.sa")            ||
-        isDomain(host, "accounts.google.com.tr")            ||
-        isDomain(host, "accounts.google.com.uy")            ||
-        isDomain(host, "accounts.google.com.vn")
+        isDomain(host, "google.com.hk")
     );
 
     var isTargetAUX = (

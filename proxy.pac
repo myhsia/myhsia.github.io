@@ -24,34 +24,6 @@ function FindProxyForURL(url, host) {
         host == "accounts.google.gr"                        ||
         dnsDomainIs(host, ".scf.usercontent.goog")          ||
         isDomain(host, "google.com.hk")                     ||
-        //// Google accounts (DoH-verified ccTLDs)
-        isDomain(host, "accounts.google.com.ar")            ||
-        isDomain(host, "accounts.google.com.au")            ||
-        isDomain(host, "accounts.google.com.bd")            ||
-        isDomain(host, "accounts.google.com.bh")            ||
-        isDomain(host, "accounts.google.com.bo")            ||
-        isDomain(host, "accounts.google.com.br")            ||
-        isDomain(host, "accounts.google.com.co")            ||
-        isDomain(host, "accounts.google.com.cu")            ||
-        isDomain(host, "accounts.google.com.ec")            ||
-        isDomain(host, "accounts.google.com.eg")            ||
-        isDomain(host, "accounts.google.com.et")            ||
-        isDomain(host, "accounts.google.com.gh")            ||
-        isDomain(host, "accounts.google.com.jm")            ||
-        isDomain(host, "accounts.google.com.ly")            ||
-        isDomain(host, "accounts.google.com.mx")            ||
-        isDomain(host, "accounts.google.com.ng")            ||
-        isDomain(host, "accounts.google.com.np")            ||
-        isDomain(host, "accounts.google.com.om")            ||
-        isDomain(host, "accounts.google.com.pa")            ||
-        isDomain(host, "accounts.google.com.pe")            ||
-        isDomain(host, "accounts.google.com.ph")            ||
-        isDomain(host, "accounts.google.com.pk")            ||
-        isDomain(host, "accounts.google.com.py")            ||
-        isDomain(host, "accounts.google.com.sa")            ||
-        isDomain(host, "accounts.google.com.tr")            ||
-        isDomain(host, "accounts.google.com.uy")            ||
-        isDomain(host, "accounts.google.com.vn")            ||
 
         // YouTube
         isDomain(host, "youtube.com")                       ||

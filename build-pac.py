@@ -141,6 +141,47 @@ def build_macos(data):
     return HEAD % data["proxy"] + prose + body + tail
 
 
+def exprs(items):
+    return [item for item in items if not item.startswith("//")]
+
+
+def block_exprs(text, var):
+    match = re.search(r'    var ' + re.escape(var) + r' = \((.*?)\n    \);', text, re.S)
+    if not match:
+        return []
+    out = []
+    for line in match.group(1).splitlines():
+        item = line.strip()
+        if not item or item.startswith("//"):
+            continue
+        out.append(re.sub(r'\s*\|\|\s*$', '', item).strip())
+    return out
+
+
+def validate_relation(data, full_text, mac_text):
+    doh = exprs(data["scholar"])
+    aux = exprs(data["aux"])
+    exceptions = exprs(scholar_exceptions(data))
+    full = block_exprs(full_text, "isTargetStandard")
+    mac_aux = block_exprs(mac_text, "isTargetAUX")
+    mac_exc = block_exprs(mac_text, "isTargetScholarException")
+    errors = []
+    if len(full) != len(set(full)) or set(full) != set(doh) | set(aux):
+        errors.append("proxy.pac != doh union aux")
+    if not set(doh) <= set(full):
+        errors.append("doh not subset of proxy.pac")
+    if not set(aux) <= set(full):
+        errors.append("aux not subset of proxy.pac")
+    if mac_aux != aux:
+        errors.append("proxy-cernet aux != aux")
+    if mac_exc != exceptions or not set(mac_exc) <= set(doh):
+        errors.append("proxy-cernet exceptions not subset of doh")
+    if errors:
+        raise SystemExit("PAC relation check failed: " + "; ".join(errors))
+    print("relation: doh(%d) + proxy-cernet.pac proxy(%d) = proxy.pac(%d); subsets OK" % (
+        len(doh), len(mac_aux), len(full)))
+
+
 def main():
     data = json.load(open(RULES))
     names = suffixes(data["scholar"])
@@ -150,8 +191,11 @@ def main():
             missing = sorted(set(names) - set(installed))
             extra = sorted(set(installed) - set(names))
             raise SystemExit("resolver mismatch: missing=%s extra=%s" % (missing, extra))
-    open(FULL_PAC, "w").write(build_full(data))
-    open(CERNET_PAC, "w").write(build_macos(data))
+    full_text = build_full(data)
+    mac_text = build_macos(data)
+    validate_relation(data, full_text, mac_text)
+    open(FULL_PAC, "w").write(full_text)
+    open(CERNET_PAC, "w").write(mac_text)
     print("wrote proxy.pac (full: Scholar %d, AUX %d) and proxy-cernet.pac (reduced: AUX %d); %d Scholar suffixes match resolver/" % (
         sum(1 for i in data["scholar"] if not i.startswith("//")),
         sum(1 for i in data["aux"] if not i.startswith("//")),
