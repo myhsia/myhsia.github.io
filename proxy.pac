@@ -24,8 +24,6 @@ function FindProxyForURL(url, host) {
         isDomain(host, "safety.google")                     ||
         isDomain(host, "accounts.blogger.com")              ||
         host == "accounts.google.gr"                        ||
-        host == "apac.thinkwithgoogle.com"                  ||
-        host == "testmysite.thinkwithgoogle.com"            ||
         dnsDomainIs(host, ".scf.usercontent.goog")          ||
         isDomain(host, "google.com.hk")                     ||
         //// Google accounts (DoH-verified ccTLDs)
@@ -56,10 +54,6 @@ function FindProxyForURL(url, host) {
         isDomain(host, "accounts.google.com.tr")            ||
         isDomain(host, "accounts.google.com.uy")            ||
         isDomain(host, "accounts.google.com.vn")            ||
-
-        // Android
-        isDomain(host, "developer.android.com")             ||
-        isDomain(host, "www.android.com")                   ||
 
         // YouTube
         isDomain(host, "youtube.com")                       ||
@@ -107,11 +101,7 @@ function FindProxyForURL(url, host) {
         host == "www.lmfdb.org"                             ||
 
         // Tech
-        host == "xdaforums.com"                             ||
-
-        // CDN & Others
-        //// Google Ads
-        host == "survey.g.doubleclick.net"
+        host == "xdaforums.com"
     );
 
     // Everything else that still needs the university proxy.
